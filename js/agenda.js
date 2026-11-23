@@ -12,7 +12,7 @@ const AGENDA = [
     titulo: "GTA 6 CSP MOB",
     data: "2026-11-19T00:00",
     horaCerta: true,
-    link: "discografia.html",
+    link: "https://open.spotify.com/album/4u4Pbl2RyMT9MSTXjeQifP",
   },
   {
     tipo: "concerto",
@@ -29,6 +29,7 @@ const AGENDA = [
   const etiqueta = faixa.querySelector(".pe-etiqueta");
   const titulo = faixa.querySelector(".pe-titulo");
   const relogio = faixa.querySelector(".pe-relogio");
+  const capa = faixa.querySelector(".pe-capa");
 
   /* Hora de Portugal: diferença para UTC nesse dia (0 no inverno, +1 no verão) */
   function emPortugal(texto) {
@@ -63,6 +64,7 @@ const AGENDA = [
     const { evento, saiu } = escolha;
     faixa.hidden = false;
     faixa.href = evento.link;
+    if (capa) capa.hidden = evento.tipo !== "musica";
     const diaTexto = `${dois(Number(evento.data.slice(8, 10)))} ${meses[Number(evento.data.slice(5, 7)) - 1]}`;
 
     if (saiu) {
