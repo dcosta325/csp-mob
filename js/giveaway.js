@@ -1,4 +1,5 @@
-/* Pop-up do giveaway: abre uma vez por visita (sessão do browser), 1,2 s depois de a página carregar. */
+/* Pop-up do giveaway: abre uma vez por visita (sessão do browser).
+   Na página inicial espera que a intro (VHS ou spray) acabe; nas outras abre 1,2 s depois. */
 (function () {
   const d = document.getElementById("giveaway");
   if (!d || typeof d.showModal !== "function") return;
@@ -10,5 +11,18 @@
   d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); /* clicar fora fecha */
   d.addEventListener("close", marcar);
   d.querySelectorAll("a").forEach((a) => a.addEventListener("click", marcar));
-  if (!visto) setTimeout(() => { if (!d.open) d.showModal(); }, 1200);
+  if (visto) return;
+
+  const b = document.body;
+  const emIntro = () => b.classList.contains("com-intro") || b.classList.contains("tv-liga");
+  const abrir = () => { if (!d.open) d.showModal(); };
+  setTimeout(() => {
+    if (!emIntro()) return abrir();
+    const obs = new MutationObserver(() => {
+      if (emIntro()) return;
+      obs.disconnect();
+      setTimeout(abrir, 900); /* deixa o site "ligar" antes de mostrar */
+    });
+    obs.observe(b, { attributes: true, attributeFilter: ["class"] });
+  }, 1200);
 })();

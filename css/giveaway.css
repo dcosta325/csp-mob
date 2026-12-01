@@ -10,8 +10,8 @@
 @keyframes gw-entra { from { opacity: 0; transform: translateY(18px) scale(.97); } }
 @media (prefers-reduced-motion: reduce) { .giveaway[open] { animation: none; } }
 
-.gw-capa { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 35%; }
-@media (max-height: 700px) { .gw-capa { aspect-ratio: 3 / 1; } .gw-corpo { padding-block: 1rem 1.1rem; } .gw-sub { margin-bottom: .7rem; } .gw-passos { gap: .4rem; margin-bottom: 1rem; } }
+.gw-capa { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; }
+@media (max-height: 700px) { .gw-capa { aspect-ratio: 2 / 1; } .gw-corpo { padding-block: 1rem 1.1rem; } .gw-sub { margin-bottom: .7rem; } .gw-passos { gap: .4rem; margin-bottom: 1rem; } }
 .gw-corpo { padding: 1.25rem 1.4rem 1.5rem; }
 .gw-etiqueta { margin: 0 0 .4rem; font: 400 1.25rem/1 var(--osd); letter-spacing: .08em; color: #ff8ac4; }
 .giveaway h2 {
