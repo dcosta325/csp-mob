@@ -1,0 +1,39 @@
+/* Pop-up do giveaway GTA VI. Para o tirar: em ferramentas/paginas.py pôr GIVEAWAY = False e gerar as páginas. */
+.giveaway {
+  width: min(92vw, 30rem); max-height: 92svh; padding: 0; overflow: auto;
+  background: linear-gradient(180deg, #2a0d47 0%, #12081f 60%); color: #fff1ea;
+  border: 1px solid rgb(255 47 142 / .55);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .15), 0 30px 90px rgb(0 0 0 / .8), 0 0 90px rgb(255 47 142 / .35);
+}
+.giveaway::backdrop { background: rgb(8 4 14 / .78); backdrop-filter: blur(3px); }
+.giveaway[open] { animation: gw-entra .35s ease-out; }
+@keyframes gw-entra { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .giveaway[open] { animation: none; } }
+
+.gw-capa { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 35%; }
+@media (max-height: 700px) { .gw-capa { aspect-ratio: 3 / 1; } .gw-corpo { padding-block: 1rem 1.1rem; } .gw-sub { margin-bottom: .7rem; } .gw-passos { gap: .4rem; margin-bottom: 1rem; } }
+.gw-corpo { padding: 1.25rem 1.4rem 1.5rem; }
+.gw-etiqueta { margin: 0 0 .4rem; font: 400 1.25rem/1 var(--osd); letter-spacing: .08em; color: #ff8ac4; }
+.giveaway h2 {
+  font-size: clamp(2.2rem, 9vw, 3.1rem);
+  background: linear-gradient(100deg, #ffb347 0%, #ff6a4d 30%, #ff2f8e 60%, #c56bff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.gw-sub { margin: .35rem 0 1rem; color: #d3a9cf; }
+.gw-passos { margin: 0 0 1.3rem; padding: 0; list-style: none; counter-reset: p; display: grid; gap: .55rem; }
+.gw-passos li { counter-increment: p; display: grid; grid-template-columns: 2rem 1fr; gap: .6rem; align-items: start; line-height: 1.35; }
+.gw-passos li::before {
+  content: counter(p); display: grid; place-items: center; width: 2rem; height: 2rem;
+  font: 400 1.1rem/1 var(--grafia); color: #1a0a24;
+  background: linear-gradient(100deg, #ffb347, #ff2f8e);
+}
+.gw-passos a { color: #fff; text-underline-offset: 3px; }
+.giveaway .botao { width: 100%; background: linear-gradient(100deg, #ffb347 0%, #ff6a4d 28%, #ff2f8e 58%, #a23ce0 100%); border-color: transparent; color: #1a0a24; }
+.giveaway .botao:hover { background: transparent; border-color: #ff2f8e; color: #fff; }
+.gw-fechar {
+  position: absolute; top: .6rem; right: .6rem; width: 2.6rem; height: 2.6rem;
+  display: grid; place-items: center; font-size: 1.6rem; line-height: 1;
+  background: rgb(18 8 31 / .75); color: #fff; border: 1px solid rgb(255 255 255 / .3); cursor: pointer;
+}
+.gw-fechar:hover { background: #ff2f8e; }
+.gw-boa { margin: .9rem 0 0; text-align: center; font: 400 1.2rem/1 var(--osd); letter-spacing: .06em; color: #ffd27a; }

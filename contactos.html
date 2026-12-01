@@ -11,6 +11,7 @@
   <link rel="preload" href="fontes/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/estilo.css">
   <link rel="stylesheet" href="css/tema-gta6.css">
+  <link rel="stylesheet" href="css/giveaway.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -75,8 +76,26 @@
     <p class="rodape-fim">© <span data-ano></span> CSP MOB · Cosyä · Skully G · Pura</p>
   </footer>
 
+  <dialog class="giveaway" id="giveaway" aria-labelledby="gw-titulo">
+    <button type="button" class="gw-fechar" aria-label="Fechar">×</button>
+    <img class="gw-capa" src="img/capas/gta6.jpg" alt="" width="640" height="360">
+    <div class="gw-corpo">
+      <p class="gw-etiqueta">● Giveaway · formato digital</p>
+      <h2 id="gw-titulo">Ganha o GTA VI</h2>
+      <p class="gw-sub">Estamos a oferecer o GTA VI. Para entrar, no Instagram:</p>
+      <ol class="gw-passos">
+        <li><span>Segue a página <a href="https://www.instagram.com/csp.mob/" target="_blank" rel="noopener">@csp.mob</a></span></li>
+        <li><span>Segue <a href="https://www.instagram.com/d.cosya/" target="_blank" rel="noopener">@d.cosya</a>, <a href="https://www.instagram.com/skullyg_/" target="_blank" rel="noopener">@skullyg_</a> e <a href="https://www.instagram.com/official.pura/" target="_blank" rel="noopener">@official.pura</a></span></li>
+        <li><span>Identifica 3 amigos nos comentários do post</span></li>
+        <li><span>Partilha o vídeo nos stories e identifica @csp.mob</span></li>
+      </ol>
+      <a class="botao" href="https://www.instagram.com/reel/DgaRbfdIwMx/" target="_blank" rel="noopener">Participar no Instagram</a>
+      <p class="gw-boa">Boa sorte a todos!</p>
+    </div>
+  </dialog>
+
   <script src="js/agenda.js"></script>
-  <script src="js/site.js"></script>
+  <script src="js/site.js"></script><script src="js/giveaway.js"></script>
   <script data-goatcounter="https://cspmob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
