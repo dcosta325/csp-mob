@@ -1,5 +1,5 @@
-/* Pop-up do giveaway: abre uma vez por visita (sessão do browser).
-   Na página inicial espera que a intro (VHS ou spray) acabe; nas outras abre 1,2 s depois. */
+/* Pop-up do giveaway: na página inicial abre sempre, depois de a intro (VHS ou spray) acabar.
+   Nas outras páginas abre 1,2 s depois, uma vez por visita (sessão do browser). */
 (function () {
   const d = document.getElementById("giveaway");
   if (!d || typeof d.showModal !== "function") return;
@@ -11,7 +11,8 @@
   d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); /* clicar fora fecha */
   d.addEventListener("close", marcar);
   d.querySelectorAll("a").forEach((a) => a.addEventListener("click", marcar));
-  if (visto) return;
+  const inicio = !!document.getElementById("vhs") || !!document.querySelector(".spray-video");
+  if (visto && !inicio) return;
 
   const b = document.body;
   const emIntro = () => b.classList.contains("com-intro") || b.classList.contains("tv-liga");

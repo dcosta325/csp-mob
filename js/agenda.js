@@ -79,7 +79,10 @@ const AGENDA = [
     titulo.textContent = evento.tipo === "musica" ? `“${evento.titulo}” · ${diaTexto}` : `${evento.titulo} · ${diaTexto}`;
 
     const falta = evento.quando - agora;
-    const dias = Math.floor(falta / 86400000);
+    /* Dias de calendário em Portugal: a 3 de dezembro, para dia 5 "faltam 2 dias" */
+    const hojePT = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon" }).format(new Date(agora));
+    const diasCalendario = Math.round((Date.parse(evento.data.slice(0, 10)) - Date.parse(hojePT)) / 86400000);
+    const dias = evento.horaCerta ? Math.floor(falta / 86400000) : diasCalendario;
     if (!evento.horaCerta) {
       relogio.textContent = dias <= 0 ? "É hoje" : dias === 1 ? "Falta 1 dia" : `Faltam ${dias} dias`;
     } else {
