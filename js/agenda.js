@@ -5,6 +5,7 @@
   - horaCerta: false quando ainda não se sabe a hora (mostra só os dias que faltam).
   - link: para onde leva a faixa. Quando a música sair, troca pelo link do Spotify.
   A faixa mostra o próximo da lista. Depois de uma música sair, mostra "Já saiu" durante 3 dias.
+  Sem nada marcado, de 1 de dezembro a 6 de janeiro mostra "A CSP MOB deseja-te boas festas"; fora disso esconde-se.
 */
 const AGENDA = [
   {
@@ -58,9 +59,23 @@ const AGENDA = [
     const agora = Date.now();
     const escolha = escolher(agora);
     if (!escolha) {
-      faixa.hidden = true;
+      /* Sem shows marcados: de 1 de dezembro a 6 de janeiro a faixa deseja boas festas */
+      const [, mes, dia] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon" }).format(new Date(agora)).split("-").map(Number);
+      const festas = mes === 12 || (mes === 1 && dia <= 6);
+      faixa.hidden = !festas;
+      if (festas) {
+        faixa.href = "https://www.instagram.com/csp.mob/";
+        faixa.target = "_blank";
+        faixa.rel = "noopener";
+        if (capa) capa.hidden = true;
+        etiqueta.textContent = "❄ Boas festas";
+        titulo.textContent = mes === 1 ? "A CSP MOB deseja-te um bom ano" : "A CSP MOB deseja-te boas festas";
+        relogio.textContent = "🎄";
+        faixa.setAttribute("aria-label", titulo.textContent);
+      }
       return;
     }
+    faixa.removeAttribute("target");
     const { evento, saiu } = escolha;
     faixa.hidden = false;
     faixa.href = evento.link;
